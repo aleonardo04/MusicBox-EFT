@@ -41,6 +41,11 @@ public class Vinilo extends ProductoMusical {
     }
 
     @Override
+    public String toString() {
+        return super.toString() + " [Vinilo : " + cantidadDiscos + " disco(s), " + velocidadRpm + " RPM]";
+    }
+
+    @Override
     public String getTipo() {
         return TIPO_VINILO;
     }
