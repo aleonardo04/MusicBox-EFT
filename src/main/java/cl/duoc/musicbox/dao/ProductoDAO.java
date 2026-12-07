@@ -86,4 +86,91 @@ public class ProductoDAO implements InterfazProductoDAO {
             return new Vinilo(codigo, titulo, artista, precioBase, estado, proveedor, discos, rpm);
         }
     }
-}    
+    @Override
+    public void insertar(ProductoMusical producto) {
+        String sql = "INSERT INTO productos (codigo, tipo, titulo, artista, precio_base, estado, " +
+                "id_proveedor, cantidad_discos, cantidad_canciones, velocidad_rpm) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, producto.getCodigo());
+            ps.setString(2, producto.getTipo());
+            ps.setString(3, producto.getTitulo());
+            ps.setString(4, producto.getArtista());
+            ps.setDouble(5, producto.getPrecioBase());
+            ps.setString(6, producto.getEstado());
+            ps.setInt(7, producto.getProveedor().getId());
+
+            if (producto instanceof CD cd) {
+                ps.setInt(8, cd.getCantidadDiscos());
+                ps.setInt(9, cd.getCantidadCanciones());
+                ps.setNull(10, Types.INTEGER);
+            } else if (producto instanceof Vinilo vinilo) {
+                ps.setInt(8, vinilo.getCantidadDiscos());
+                ps.setNull(9, Types.INTEGER);
+                ps.setInt(10, vinilo.getVelocidadRpm());
+            }
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se insertó ningún registro.", null);
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible insertar el producto.", e);
+        }
+    }
+
+    @Override
+    public void actualizar(ProductoMusical producto) {
+        String sql = "UPDATE productos SET tipo = ?, titulo = ?, artista = ?, precio_base = ?, " +
+                "estado = ?, id_proveedor = ?, cantidad_discos = ?, cantidad_canciones = ?, velocidad_rpm = ? " +
+                "WHERE codigo = ?";
+
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, producto.getTipo());
+            ps.setString(2, producto.getTitulo());
+            ps.setString(3, producto.getArtista());
+            ps.setDouble(4, producto.getPrecioBase());
+            ps.setString(5, producto.getEstado());
+            ps.setInt(6, producto.getProveedor().getId());
+
+            if (producto instanceof CD cd) {
+                ps.setInt(7, cd.getCantidadDiscos());
+                ps.setInt(8, cd.getCantidadCanciones());
+                ps.setNull(9, Types.INTEGER);
+            } else if (producto instanceof Vinilo vinilo) {
+                ps.setInt(7, vinilo.getCantidadDiscos());
+                ps.setNull(8, Types.INTEGER);
+                ps.setInt(9, vinilo.getVelocidadRpm());
+            }
+
+            ps.setString(10, producto.getCodigo());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se actualizó ningún registro.", null);
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible actualizar el producto.", e);
+        }
+    }
+
+    @Override
+    public void eliminar(String codigo) {
+        String sql = "DELETE FROM productos WHERE codigo = ?";
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se eliminó ningún registro.", null);
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible eliminar el producto.", e);
+        }
+    }
+}
