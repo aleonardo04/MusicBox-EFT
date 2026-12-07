@@ -51,6 +51,11 @@ public class CD extends ProductoMusical {
     }
 
     @Override
+    public String toString() {
+        return super.toString() + " [CD : " + cantidadDiscos + " disco(s), " + cantidadCanciones + " canciones]";
+    }
+
+    @Override
     public double calcularPrecioFinal() {
         return getPrecioBase() + calcularRecargoDiscos();
     }
