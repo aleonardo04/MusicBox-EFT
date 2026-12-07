@@ -72,7 +72,7 @@ public class ProveedorDAO implements InterfazProveedorDAO {
                 proveedor.setId(guardado.getId());
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al registrar proveedor.", e);
+            throw new PersistenciaException("Error al registrar el proveedor.", e);
         }
     }
 }
