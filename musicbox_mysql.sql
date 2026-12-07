@@ -64,6 +64,3 @@ VALUES ('MUS-0008', 'Vinilo', 'La Voz de los 80', 'Los Prisioneros', 27500, 'Pen
 
 INSERT INTO productos (codigo, tipo, titulo, artista, precio_base, estado, id_proveedor, cantidad_discos, cantidad_canciones, velocidad_rpm)
 VALUES ('MUS-0009', 'Vinilo', 'In Utero', 'Nirvana', 34990, 'Disponible', 2, 2, NULL, 45);
-
-INSERT INTO productos (codigo, tipo, titulo, artista, precio_base, estado, id_proveedor, cantidad_discos, cantidad_canciones, velocidad_rpm)
-VALUES ('MUS-0010', 'Vinilo', 'Addison', 'Addison Rae', 31000, 'Vendido', 5, 1, NULL, 33);
